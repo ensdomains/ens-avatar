@@ -1,3 +1,4 @@
+import { NFTURIParsingError } from '../src/utils/parseNFT';
 import { CID } from 'multiformats/cid';
 import {
   ALLOWED_IMAGE_MIMETYPES,
@@ -166,6 +167,17 @@ describe('resolve ipfs', () => {
     expect(() => parseNFT(uri)).toThrow(
       'tokenID not found - eip155:1/erc1155:0x495f947276749ce646f68ac8c248420045cb7b5e'
     );
+  });
+
+  it('rejects non-integer or non-positive chainID', () => {
+    for (const bad of [
+      'eip155:abc/erc721:0x1234/1',
+      'eip155:1.5/erc721:0x1234/1',
+      'eip155:-1/erc721:0x1234/1',
+      'eip155:0/erc721:0x1234/1',
+    ]) {
+      expect(() => parseNFT(bad)).toThrow(NFTURIParsingError);
+    }
   });
 
   it('retrieve image of given metadata', () => {
