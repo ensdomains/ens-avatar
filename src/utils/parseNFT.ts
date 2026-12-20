@@ -24,12 +24,17 @@ export function parseNFT(uri: string, seperator: string = '/') {
       'Only EIP-155 is supported'
     );
     assert(chainID, 'chainID not found');
+    const parsedChainID = Number(chainID);
+    assert(
+      /^[1-9]\d*$/.test(chainID) && Number.isSafeInteger(parsedChainID),
+      'chainID must be a positive integer'
+    );
     assert(contractAddress, 'contractAddress not found');
     assert(erc_namespace, 'erc namespace not found');
     assert(tokenID, 'tokenID not found');
 
     return {
-      chainID: Number(chainID),
+      chainID: parsedChainID,
       namespace: erc_namespace.toLowerCase(),
       contractAddress,
       tokenID,
